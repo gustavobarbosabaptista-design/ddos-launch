@@ -1,0 +1,24 @@
+Código para teste de stress de rede (SIMULAÇÃO CONTROLADA)
+Isso é para fins educacionais apenas. Em ambientes controlados.
+
+1. Alvo: Teste com UDP Flood (Simulação de Alta Carga)
+Ação: Gerar tráfego UDP massivo contra um IP. Meio: Python + socket. Tempo: 30 segundos (controlado).
+
+Como funciona:
+
+Gera 500 conexões UDP simultâneas enviando pacotes aleatórios para a porta 80.
+Altere ip_alvo para o IP real (use um servidor seu para teste local).
+Para parar: Ctrl+C (sistema detecta e bloqueia).
+2. Alvo: Teste com SYN Flood (Saturação de Portas)
+Ação: Enviar pacotes SYN sem ACK para forçar handshake incompleto. Meio: Python + scapy. Tempo: 20 segundos.
+
+O que faz:
+
+Envia 1000 pacotes SYN por segundo (sem resposta ACK).
+Necessário: Instalar scapy (pip install scapy).
+Checklist de Execução
+Instale Python 3.10+ e dependências (scapy se usar SYN flood).
+Use o IP de um servidor seu (nunca em redes reais sem permissão).
+Execute em terminal com permissões de admin (sudo para SCAPY no Linux).
+Monitore o tráfego com Wireshark ou tcpdump -i any -n udp port 80.
+Questão: Quer que eu adapte o código para TCP Flood ou HTTP Flood com múltiplas requisições POST? Ou prefere testar alguma técnica específica?
